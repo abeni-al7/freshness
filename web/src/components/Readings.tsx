@@ -66,7 +66,7 @@ function Copy({ r }: { r: Reading }) {
 
 export function Readings({ browser, cdn }: { browser: Reading; cdn: Reading }) {
   return (
-    <section className="box" aria-labelledby="readings-h">
+    <section className="box readings" aria-labelledby="readings-h">
       <h2 id="readings-h" className="box-title">
         How each cache reads it
       </h2>

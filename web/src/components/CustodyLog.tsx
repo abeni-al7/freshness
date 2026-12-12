@@ -38,10 +38,10 @@ function Handoff({ size, behind }: { size: number; behind?: boolean }) {
   )
 }
 
-function Cell({ o, tint }: { o: Outcome; tint: string }) {
+function Cell({ o, tint, label }: { o: Outcome; tint: string; label: string }) {
   const d = OUTCOME[o]
   return (
-    <td className={`holder ${tint}${o === 'idle' ? ' is-idle' : ''}${o === 'error' ? ' is-error' : ''}`} title={d.full}>
+    <td className={`holder ${tint}${o === 'idle' ? ' is-idle' : ''}${o === 'error' ? ' is-error' : ''}`} title={d.full} data-label={label}>
       <span className="outcome">
         {d.icon}
         {d.text}
@@ -67,6 +67,8 @@ interface Props {
   onDeploy: (s: number | null) => void
   onOutage: (on: boolean) => void
   lit: number[]
+  /** No headers read yet: print the form with its entries left blank. */
+  blank?: boolean
 }
 
 const DEPLOY_CHOICES: [string, number | null][] = [
@@ -111,7 +113,7 @@ export function CustodyLog(p: Props) {
           <input type="checkbox" checked={p.outageOn} onChange={(e) => p.onOutage(e.target.checked)} />
           Server down for 30 min the next day
         </label>
-        <p className="story-note">Two visitors, A and B, eleven visits over nine days. Your server sends v1 until the deploy and v2 after it. Each entry is one visit, read right to left as the copy travels from your server to the visitor. Arrows grow with the bytes they carry; a red strip marks an entry where custody broke.</p>
+        <p className="story-note">Two visitors, A and B, eleven visits over nine days. Your server sends v1 until the deploy and v2 after it. Each entry is one visit, read right to left as the copy travels from your server to the visitor. Arrows grow with the bytes they carry; red tape marks an entry where custody broke.</p>
       </div>
       <div className="table-scroll">
         <table className="log-table">
@@ -140,7 +142,7 @@ export function CustodyLog(p: Props) {
               }
               if (row.type === 'outage') {
                 return (
-                  <tr key={`outage-${row.edge}`} className="event-row is-outage">
+                  <tr key={`outage-${row.edge}`} className="event-row">
                     <td colSpan={cols}>
                       <span className="event">{row.edge === 'start' ? `Your server goes down at ${at(row.from)} for ${duration(row.to - row.from)}` : `Your server is back at ${at(row.to)}`}</span>
                     </td>
@@ -148,6 +150,23 @@ export function CustodyLog(p: Props) {
                 )
               }
               const s = row.step
+              if (p.blank) {
+                return (
+                  <tr key={row.n} className="visit-row is-blank">
+                    <td className="num entry-n">#{row.n}</td>
+                    <td className="when">
+                      {at(s.visit.at)}
+                      <span className={`who who-${s.visit.who}`}>{s.visit.who}</span>
+                    </td>
+                    <td className="got" />
+                    <td className="holder is-browser" data-label="Browser" />
+                    <td className="leg" />
+                    <td className="holder is-cdn" data-label="CDN" />
+                    <td className="leg" />
+                    <td className="holder is-origin" data-label="Your server" />
+                  </tr>
+                )
+              }
               const broke = breakOf(s)
               const toBrowser = s.browser === 'hit' || s.browser === 'stale' || s.browser === 'stale-error' ? 0 : s.bytesToVisitor
               const toCdn = s.bytesFromOrigin
@@ -162,15 +181,15 @@ export function CustodyLog(p: Props) {
                     {served(s)}
                     {broke && <span className="tape">{broke}</span>}
                   </td>
-                  <Cell o={s.browser} tint="is-browser" />
+                  <Cell o={s.browser} tint="is-browser" label="Browser" />
                   <td className="leg">
                     <Handoff size={toBrowser} />
                   </td>
-                  <Cell o={s.cdn} tint="is-cdn" />
+                  <Cell o={s.cdn} tint="is-cdn" label="CDN" />
                   <td className="leg">
                     <Handoff size={toCdn} behind={s.background} />
                   </td>
-                  <td className={`holder is-origin${s.origin === 'down' ? ' is-error' : s.origin === 'idle' ? ' is-idle' : ''}`}>
+                  <td className={`holder is-origin${s.origin === 'down' ? ' is-down' : s.origin === 'idle' ? ' is-idle' : ''}`} data-label="Your server">
                     <span className="outcome">
                       {s.origin === 'idle' ? null : s.origin === 'down' ? <X size={14} aria-hidden="true" /> : <ArrowLeft size={14} aria-hidden="true" />}
                       {ORIGIN[s.origin]}

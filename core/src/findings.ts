@@ -62,6 +62,13 @@ function list(...s: (Source | null | undefined)[]): Source[] {
   })
 }
 
+/** The Cache-Control line itself, for findings caused by something it lacks. */
+function whole(c: Context, missing?: string): Source {
+  const v = value(c.response, 'cache-control')
+  const note = missing ? ` (no ${missing})` : ''
+  return { header: 'Cache-Control', text: v ? `${v}${note}` : 'not sent' }
+}
+
 function lifetimeText(r: Reading): string {
   if (!r.stores) return 'does not keep it'
   if (r.revalidateAlways) return 'checks it on every use'
@@ -159,7 +166,10 @@ export function findings(c: Context): Finding[] {
       severity: 'outage',
       title: `During the outage, ${failed.length === 1 ? 'a visitor got' : `${failed.length} visits got`} an error page`,
       detail: `${cdn.stores ? 'The CDN had a copy but ' : 'The CDN keeps no copy, so it '}${cdn.stores ? (cdn.mustRevalidate ? 'must-revalidate forbids serving it once it is stale' : 'nothing allows it to serve a stale copy when your server fails') : 'can only pass the error on'}. First error at ${at(failed[0]!.visit.at)}.`,
-      evidence: list(cc(c, 'must-revalidate'), cc(c, 'proxy-revalidate'), cc(c, 'no-store')),
+      evidence: (() => {
+        const e = list(cc(c, 'must-revalidate'), cc(c, 'proxy-revalidate'), cc(c, 'no-store'))
+        return e.length ? e : [whole(c, 'stale-if-error')]
+      })(),
       fix: 'Add stale-if-error=86400 (and drop must-revalidate) so caches can keep serving the last good copy.',
     })
   }
@@ -268,5 +278,7 @@ export function findings(c: Context): Finding[] {
     add({ id: 'expires-ignored', severity: 'note', title: 'max-age overrides Expires', detail: 'Caches that understand max-age ignore Expires, which is every cache in use today.', evidence: list(header(c, 'expires')), fix: 'Expires can go.' })
   }
 
+  // Every finding quotes the response: when no single directive caused it, quote the line it is missing from.
+  for (const f of out) if (!f.evidence.length) f.evidence = [whole(c)]
   return out.sort((a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity))
 }

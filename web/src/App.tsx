@@ -6,7 +6,7 @@ import { FixPanel } from './components/Fix.tsx'
 import { ExplainPanel, SharePanel } from './components/Panels.tsx'
 import { Readings } from './components/Readings.tsx'
 import { ResponsePanel } from './components/Response.tsx'
-import { Findings, VerdictBand } from './components/Verdict.tsx'
+import { BlankVerdict, Findings, VerdictBand } from './components/Verdict.tsx'
 import { load, sharedIdFromPath } from './lib/share.ts'
 
 const DAY = 86_400
@@ -61,6 +61,7 @@ export function App() {
   }, [exampleId, sharedId])
 
   const parsed = useMemo(() => parseResponse(headers), [headers])
+  const blank = parsed.headers.length === 0
   const scenario: Scenario = useMemo(() => ({ ...defaultScenario(), deployAt, outage: outageOn ? OUTAGE : null }), [deployAt, outageOn])
   const report = useMemo(
     () => analyze({ url, headers, scenario, request: { authorization }, ...(kindChoice === 'auto' ? {} : { kind: kindChoice }) }),
@@ -190,27 +191,28 @@ export function App() {
           </section>
         </div>
         <div className="col-right">
-          <VerdictBand report={report} />
+          {blank ? <BlankVerdict /> : <VerdictBand report={report} />}
           <CustodyLog
             run={run}
             scenario={report.scenario}
             which={showFix ? 'fix' : 'current'}
-            hasFix={!!report.fix}
+            hasFix={!!report.fix && !blank}
             onWhich={setWhich}
             deployAt={deployAt}
             outageOn={outageOn}
             onDeploy={setDeployAt}
             onOutage={setOutageOn}
             lit={showFix ? [] : lit}
+            blank={blank}
           />
-          <Findings report={report} highlight={litFinding} onEntries={showEntries} />
-          <FixPanel
+          {!blank && <Findings report={report} highlight={litFinding} onEntries={showEntries} />}
+          {!blank && <FixPanel
             report={report}
             onReplay={() => {
               setWhich('fix')
               document.getElementById('custody-log')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }}
-          />
+          />}
         </div>
       </main>
       <footer className="footer">

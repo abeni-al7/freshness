@@ -197,7 +197,7 @@ pre {
 
 .work {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: var(--s-5);
   max-width: 1440px;
   margin: 0 auto;
@@ -406,7 +406,9 @@ pre {
 }
 
 .copy-rows dd {
-  font-size: 0.9375rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--type);
 }
 
 .quote {
@@ -463,6 +465,14 @@ pre {
   color: var(--type);
 }
 
+.verdict.is-blank .verdict-word {
+  color: var(--ink);
+}
+
+.verdict.is-blank .verdict-word h2 {
+  font-size: 1.5rem;
+}
+
 .verdict-figures {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -483,17 +493,24 @@ pre {
   border-top: 0;
 }
 
+.verdict-figures div {
+  display: grid;
+  align-content: space-between;
+  gap: var(--s-2);
+  min-height: 76px;
+}
+
 .verdict-figures dt {
   color: var(--ink-2);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
+  line-height: 1.2;
 }
 
 .verdict-figures dd {
   margin: 0;
-  font-size: 1.375rem;
-  font-weight: 700;
-  color: var(--ink);
+  font: 700 1.0625rem/1.3 var(--mono);
+  color: var(--type);
 }
 
 .verdict-figures dd.is-bad {
@@ -715,7 +732,7 @@ pre {
 }
 
 .log-table td {
-  padding: var(--s-2);
+  padding: var(--s-2) 6px;
   border-bottom: 1px solid var(--rule-2);
   vertical-align: middle;
 }
@@ -753,11 +770,16 @@ pre {
 }
 
 .got {
-  font-weight: 600;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--type);
   white-space: nowrap;
 }
 
 .holder {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--type);
   white-space: nowrap;
 }
 
@@ -792,6 +814,10 @@ pre {
   font-weight: 700;
 }
 
+.holder.is-down {
+  font-weight: 700;
+}
+
 .outcome {
   display: inline-flex;
   align-items: baseline;
@@ -804,7 +830,7 @@ pre {
 }
 
 .leg {
-  width: 50px;
+  width: 46px;
   padding: var(--s-2) 0;
   text-align: center;
 }
@@ -852,8 +878,25 @@ pre {
   color: var(--tape-ink);
 }
 
+/* Tape runs along both edges of the entry, through every holder's copy. */
+.visit-row.is-broken > td {
+  box-shadow:
+    inset 0 3px 0 var(--tape),
+    inset 0 -3px 0 var(--tape);
+}
+
+.visit-row.is-broken > td:first-child {
+  background: var(--tape-tint);
+  color: var(--tape-ink);
+}
+
+.visit-row.is-blank > td {
+  height: 44px;
+}
+
 .tape {
   display: block;
+  font-family: var(--sans);
   width: max-content;
   margin-top: 2px;
   padding: 2px var(--s-2);
@@ -877,13 +920,6 @@ pre {
   font-size: 0.875rem;
 }
 
-.event-row.is-outage td {
-  background: var(--tape-tint);
-}
-
-.event-row.is-outage .event {
-  color: var(--tape-ink);
-}
 
 /* Suggested headers */
 
@@ -1079,23 +1115,159 @@ pre {
   max-width: 90ch;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .work {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* One column in reading order: verdict, the headers you edit, then the story. */
+  .col-left,
   .col-right {
-    order: -1;
+    display: contents;
   }
 
-  .col-left {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
+  .verdict {
+    order: 1;
   }
 
-  .col-left > .response,
-  .col-left > .example-story {
-    grid-column: 1 / -1;
+  .response {
+    order: 2;
+  }
+
+  .example-story {
+    order: 3;
+  }
+
+  .log {
+    order: 4;
+  }
+
+  .findings-box {
+    order: 5;
+  }
+
+  .readings {
+    order: 6;
+  }
+
+  .fix {
+    order: 7;
+  }
+
+  .tabs {
+    order: 8;
+  }
+}
+
+@media (max-width: 820px) {
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .log-table,
+  .log-table tbody {
+    display: block;
+  }
+
+  .log-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .event-row,
+  .event-row td {
+    display: block;
+  }
+
+  /* Each entry is a slip: the visit on top, then one line per holder copy. */
+  .visit-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 56px;
+    grid-template-areas:
+      'n when when'
+      'got got got'
+      'browser browser leg1'
+      'cdn cdn leg2'
+      'origin origin origin';
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .visit-row > td {
+    border-bottom: 0;
+  }
+
+  .visit-row > .entry-n {
+    grid-area: n;
+  }
+
+  .visit-row > .when {
+    grid-area: when;
+  }
+
+  .visit-row > .got {
+    grid-area: got;
+    padding-top: 0;
+  }
+
+  .visit-row > .is-browser {
+    grid-area: browser;
+  }
+
+  .visit-row > .leg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .visit-row > .leg:nth-child(5) {
+    grid-area: leg1;
+    background: var(--copy-browser);
+  }
+
+  .visit-row > .is-cdn {
+    grid-area: cdn;
+  }
+
+  .visit-row > .leg:nth-child(7) {
+    grid-area: leg2;
+    background: var(--copy-cdn);
+  }
+
+  .visit-row > .is-origin {
+    grid-area: origin;
+    border-left: 0;
+    border-top: 1px solid var(--rule-2);
+  }
+
+  .visit-row > .holder::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 6.5rem;
+    font: 700 0.8125rem/1 var(--sans);
+    color: var(--ink);
+  }
+
+  .visit-row.is-broken {
+    box-shadow:
+      inset 0 4px 0 var(--tape),
+      inset 0 -4px 0 var(--tape);
+    padding: 4px 0;
+  }
+
+  .visit-row.is-broken > td {
+    box-shadow: none;
+  }
+
+  .visit-row.is-broken > td:first-child {
+    background: none;
+  }
+
+  .visit-row.is-blank > td {
+    height: auto;
+    min-height: 32px;
   }
 }
 
