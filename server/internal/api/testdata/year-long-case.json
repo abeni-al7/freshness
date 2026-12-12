@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "title": "Shop home page",
+  "url": "https://shop.example.com/",
+  "kind": "document",
+  "headers": "HTTP/2 200\ncontent-type: text/html; charset=utf-8\ncache-control: public, max-age=31536000, immutable\netag: \"5f1c-9a2b\"\ndate: Sat, 12 Dec 2026 09:00:00 GMT\ncontent-length: 38214",
+  "scenario": {
+    "visits": [
+      {
+        "at": 0,
+        "who": "A"
+      },
+      {
+        "at": 30,
+        "who": "A"
+      },
+      {
+        "at": 40,
+        "who": "B"
+      },
+      {
+        "at": 300,
+        "who": "B"
+      },
+      {
+        "at": 1200,
+        "who": "A"
+      },
+      {
+        "at": 7200,
+        "who": "A"
+      },
+      {
+        "at": 7800,
+        "who": "B"
+      },
+      {
+        "at": 93600,
+        "who": "A"
+      },
+      {
+        "at": 93900,
+        "who": "B"
+      },
+      {
+        "at": 345600,
+        "who": "A"
+      },
+      {
+        "at": 777600,
+        "who": "B"
+      }
+    ],
+    "deployAt": 3600,
+    "outage": {
+      "from": 93600,
+      "to": 95400
+    }
+  },
+  "authorization": false
+}
