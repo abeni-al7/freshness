@@ -8,15 +8,15 @@ HTTP caching is decided by a handful of headers (`Cache-Control`, `Expires`, `Ag
 
 Paste the response headers of one or more resources (or pick an example). Everything runs in the browser.
 
-1. **Per-layer reading:** for the browser (private cache), the CDN (shared cache, honouring `s-maxage`, `CDN-Cache-Control`, `Surrogate-Control`, `private`) and a plain shared proxy: whether it may store the response, its freshness lifetime and where that number came from (which directive, or the heuristic of 10% of the time since `Last-Modified`), whether it may serve stale and for how long, and how it revalidates.
-2. **Timeline:** a simulated sequence of requests (configurable: a visitor returning after 30 s, 5 min, 2 h, 3 days; a second visitor; a deploy at time T that changes the resource; the origin failing for a minute). For each request and each layer: hit, revalidated (304), miss, stale served, stale served while revalidating, or error passed through. Bytes transferred and origin requests are totalled.
+1. **Per-layer reading:** for the browser (private cache) and the CDN (shared cache, honouring `s-maxage`, `CDN-Cache-Control`, `Surrogate-Control`, `private`): whether it may store the response, its freshness lifetime and where that number came from (which directive, or the heuristic of 10% of the time since `Last-Modified`), whether it may serve stale and for how long, and how it revalidates.
+2. **Timeline:** a simulated sequence of requests (a visitor returning after 30 s, 20 min, 2 h, a day and more; a second visitor 40 s after the first; a deploy an hour in that changes the resource; the origin failing for half an hour the next day; all of it editable). For each request and each layer: hit, revalidated (304), miss, stale served, stale served while revalidating, or error passed through. Bytes transferred and origin requests are totalled.
 3. **Findings:** rule-based, worst first: personalised response storable by shared caches; HTML or a non-fingerprinted URL marked `immutable` or with a long max-age (deploys will not reach users for N hours, measured on the timeline); no validator with short freshness (full re-download every time); `Vary` on high-cardinality headers; `no-cache` confused with `no-store`; conflicting directives; `Expires` in the past or unparsable; `Age` larger than the lifetime.
 4. **Fix:** a suggested header set per resource kind (fingerprinted asset, HTML document, API response, private page), with the timeline re-run on it side by side.
 5. **Explain** (user's Gemini key) and **share** (headers and settings, 30 days).
 
 ## CLI
 
-`freshness check headers.txt --url https://example.com/app.js` and `freshness check --curl` reading `curl -sI` output from stdin, with `--fail-on` for CI.
+`freshness check headers.txt --url https://example.com/app.js`, or `curl -sI URL | freshness check - --url URL`, with `--fail-on` for CI.
 
 ## Done means
 
