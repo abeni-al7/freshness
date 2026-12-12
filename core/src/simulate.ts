@@ -198,7 +198,7 @@ class Run {
     if (!r.revalidateAlways && !r.mustRevalidate && staleFor < r.swr) {
       set('stale')
       trace.background = true
-      this.refresh(store, key, copy, r, t, who, upstream, validators)
+      this.refresh(store, key, copy, t, who, upstream, validators)
       return answer(copy, age)
     }
 
@@ -226,7 +226,6 @@ class Run {
     store: Map<string, Copy>,
     key: string,
     copy: Copy,
-    r: Reading,
     t: number,
     who: Who,
     upstream: (t: number, who: Who, cond: Cond | null) => Answer,

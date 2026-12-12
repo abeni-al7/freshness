@@ -54,7 +54,12 @@ function header(c: Context, name: string): Source | null {
 }
 
 function list(...s: (Source | null | undefined)[]): Source[] {
-  return s.filter((x): x is Source => !!x)
+  const seen = new Set<string>()
+  return s.filter((x): x is Source => {
+    if (!x || seen.has(`${x.header}:${x.text}`)) return false
+    seen.add(`${x.header}:${x.text}`)
+    return true
+  })
 }
 
 function lifetimeText(r: Reading): string {

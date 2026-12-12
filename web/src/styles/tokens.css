@@ -1,0 +1,44 @@
+:root {
+  /* Form stock and the one ink every rule and label is printed in. */
+  --paper: #ffffff;
+  --paper-2: #f1f5f6;
+  --ink: #0e4a5c;
+  --ink-2: #3f6875;
+  --ink-3: #6b8a93;
+  --rule: #0e4a5c;
+  --rule-2: #c3d3d8;
+  --rule-3: #e1e9eb;
+  --ink-tint: #e3edf0;
+
+  /* Typed entries. */
+  --type: #1b1b1b;
+
+  /* Carbon copies: one per holder. */
+  --copy-origin: #ffffff;
+  --copy-cdn: #fff2a3;
+  --copy-cdn-rule: #c9b032;
+  --copy-browser: #ffd7e0;
+  --copy-browser-rule: #d98aa0;
+
+  /* Tamper tape: broken custody only. */
+  --tape: #d42a22;
+  --tape-ink: #b01e17;
+  --tape-tint: #fde4e2;
+
+  /* Custody intact. */
+  --sound: #1d6b45;
+
+  --sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --mono: 'Courier Prime', 'Courier New', monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --bar-h: 60px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
