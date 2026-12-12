@@ -9,6 +9,12 @@
   --rule-2: #c3d3d8;
   --rule-3: #e1e9eb;
   --ink-tint: #e3edf0;
+  --ink-hover: #16627a;
+
+  /* The ink bar: text and rules printed in reverse. */
+  --bar-text: #cfe0e5;
+  --bar-rule: #6f98a4;
+  --bar-hover: #155c70;
 
   /* Typed entries. */
   --type: #1b1b1b;
@@ -16,9 +22,10 @@
   /* Carbon copies: one per holder. */
   --copy-origin: #ffffff;
   --copy-cdn: #fff2a3;
-  --copy-cdn-rule: #c9b032;
   --copy-browser: #ffd7e0;
-  --copy-browser-rule: #d98aa0;
+  /* Muted text that still reads on each tint. */
+  --copy-cdn-idle: #6d5b2f;
+  --copy-browser-idle: #7a4654;
 
   /* Tamper tape: broken custody only. */
   --tape: #d42a22;
@@ -37,7 +44,6 @@
   --s-4: 16px;
   --s-5: 24px;
   --s-6: 32px;
-  --s-7: 48px;
 
   --bar-h: 60px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

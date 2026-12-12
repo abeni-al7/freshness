@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T16:28:14+00:00",
+  "title": "Design System: Freshness",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Form Ink",
+        "canonical": "#0e4a5c",
+        "tonalRamp": [
+          "#020d12",
+          "#002a37",
+          "#0d495b",
+          "#33697c",
+          "#558b9f",
+          "#78aec3",
+          "#afcfdb",
+          "#e7f0f4"
+        ]
+      },
+      "ink-2": {
+        "role": "primary",
+        "displayName": "Faded Ink",
+        "canonical": "#3f6875",
+        "tonalRamp": [
+          "#040d10",
+          "#0b2932",
+          "#1f4855",
+          "#3f6875",
+          "#608a97",
+          "#82adbb",
+          "#b5ced7",
+          "#e8f0f3"
+        ]
+      },
+      "ink-3": {
+        "role": "primary",
+        "displayName": "Pale Ink",
+        "canonical": "#6b8a93",
+        "tonalRamp": [
+          "#050d0f",
+          "#14292e",
+          "#2a474f",
+          "#49676f",
+          "#698891",
+          "#8cabb4",
+          "#bacdd3",
+          "#eaf0f1"
+        ]
+      },
+      "ink-tint": {
+        "role": "primary",
+        "displayName": "Ink Wash",
+        "canonical": "#e3edf0",
+        "tonalRamp": [
+          "#090c0c",
+          "#202628",
+          "#3b4446",
+          "#5a6365",
+          "#7b8487",
+          "#9ea7aa",
+          "#c5cacc",
+          "#edefef"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Box Rule",
+        "canonical": "#0e4a5c",
+        "tonalRamp": [
+          "#020d12",
+          "#002a37",
+          "#0d495b",
+          "#33697c",
+          "#558b9f",
+          "#78aec3",
+          "#afcfdb",
+          "#e7f0f4"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Interior Rule",
+        "canonical": "#c3d3d8",
+        "tonalRamp": [
+          "#080c0d",
+          "#1d272a",
+          "#374549",
+          "#566468",
+          "#76858a",
+          "#99a8ad",
+          "#c2cbce",
+          "#eceff0"
+        ]
+      },
+      "rule-3": {
+        "role": "neutral",
+        "displayName": "Ledger Line",
+        "canonical": "#e1e9eb",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#212627",
+          "#3d4345",
+          "#5c6364",
+          "#7d8486",
+          "#9fa7a8",
+          "#c5cacb",
+          "#edefef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Form Stock",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Shaded Stock",
+        "canonical": "#f1f5f6",
+        "tonalRamp": [
+          "#090c0c",
+          "#232626",
+          "#3f4343",
+          "#5e6263",
+          "#7f8384",
+          "#a2a6a7",
+          "#c6cacb",
+          "#ebeff0"
+        ]
+      },
+      "type": {
+        "role": "neutral",
+        "displayName": "Typewriter Black",
+        "canonical": "#1b1b1b",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "copy-origin": {
+        "role": "neutral",
+        "displayName": "White Copy",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "copy-cdn": {
+        "role": "neutral",
+        "displayName": "Canary Copy",
+        "canonical": "#fff2a3",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2e2500",
+          "#4f4200",
+          "#6f6208",
+          "#908336",
+          "#b3a75a",
+          "#d2cb9f",
+          "#f1efe2"
+        ]
+      },
+      "copy-browser": {
+        "role": "neutral",
+        "displayName": "Pink Copy",
+        "canonical": "#ffd7e0",
+        "tonalRamp": [
+          "#11080a",
+          "#331e23",
+          "#573840",
+          "#78565f",
+          "#9b7780",
+          "#bf9aa2",
+          "#d9c2c7",
+          "#f4ecee"
+        ]
+      },
+      "tape": {
+        "role": "tertiary",
+        "displayName": "Tamper Tape",
+        "canonical": "#d42a22",
+        "tonalRamp": [
+          "#220000",
+          "#5b0000",
+          "#910000",
+          "#ba0000",
+          "#e33c30",
+          "#ff6656",
+          "#ffaa9c",
+          "#ffe6e1"
+        ]
+      },
+      "tape-ink": {
+        "role": "tertiary",
+        "displayName": "Tape Ink",
+        "canonical": "#b01e17",
+        "tonalRamp": [
+          "#200000",
+          "#560000",
+          "#8a0000",
+          "#b12018",
+          "#da4a3d",
+          "#ff7160",
+          "#ffafa2",
+          "#ffe7e2"
+        ]
+      },
+      "tape-tint": {
+        "role": "tertiary",
+        "displayName": "Tape Wash",
+        "canonical": "#fde4e2",
+        "tonalRamp": [
+          "#0f0a09",
+          "#2f2120",
+          "#503c3b",
+          "#705b5a",
+          "#927c7b",
+          "#b69f9d",
+          "#d4c5c4",
+          "#f2eded"
+        ]
+      },
+      "sound": {
+        "role": "secondary",
+        "displayName": "Sound Green",
+        "canonical": "#1d6b45",
+        "tonalRamp": [
+          "#000f06",
+          "#002f16",
+          "#00512d",
+          "#25714b",
+          "#4a946b",
+          "#6fb88d",
+          "#abd5bb",
+          "#e6f2ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Verdict",
+        "purpose": "The verdict word only."
+      },
+      "headline": {
+        "displayName": "Wordmark",
+        "purpose": "The wordmark in the top bar."
+      },
+      "title": {
+        "displayName": "Box title",
+        "purpose": "Box titles, finding titles, carbon copy heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default printed text, tabular numerals on."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Finding and tab prose, field labels at 600."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Reading row labels, notes, story controls."
+      },
+      "label-small": {
+        "displayName": "Small label",
+        "purpose": "Severity tags, tamper tape text, badges, slip labels."
+      },
+      "typed": {
+        "displayName": "Typed",
+        "purpose": "Headers field, URL field, suggested headers."
+      },
+      "typed-log": {
+        "displayName": "Typed log",
+        "purpose": "Custody log and readings values."
+      },
+      "typed-figure": {
+        "displayName": "Typed figure",
+        "purpose": "Verdict figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tape-edges",
+        "value": "inset 0 3px 0 var(--tape), inset 0 -3px 0 var(--tape)",
+        "purpose": "Tamper tape along both edges of a broken log row (4px on mobile slips). A printed mark, not elevation."
+      },
+      {
+        "name": "tab-active",
+        "value": "inset 0 -3px 0 var(--ink)",
+        "purpose": "Underline on the active Share or Explain tab."
+      },
+      {
+        "name": "focus",
+        "value": "outline: 2px solid var(--ink); outline-offset: 2px",
+        "purpose": "Global focus ring; paper on the ink bar."
+      },
+      {
+        "name": "row-lit",
+        "value": "outline: 2px solid var(--ink); outline-offset: -2px",
+        "purpose": "A log entry lit from a finding."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve."
+      },
+      {
+        "name": "press",
+        "value": "120ms",
+        "purpose": "Button background change."
+      },
+      {
+        "name": "light",
+        "value": "400ms",
+        "purpose": "A finding or log entry lighting up when cross-referenced."
+      },
+      {
+        "name": "reduced",
+        "value": "transition: none",
+        "purpose": "All transitions removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1360px",
+        "purpose": "Columns 9 to 15 at and above."
+      },
+      {
+        "name": "narrow-desktop",
+        "value": "1359px",
+        "purpose": "Columns 4 to 8."
+      },
+      {
+        "name": "single-column",
+        "value": "1240px",
+        "purpose": "One column in reading order."
+      },
+      {
+        "name": "slips",
+        "value": "820px",
+        "purpose": "Custody log entries become slips."
+      },
+      {
+        "name": "mobile",
+        "value": "760px",
+        "purpose": "Bar wraps, padding 16px, verdict and readings stack."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Printed box you press; default for secondary actions.",
+      "html": "<button class=\"ds-btn\">Copy headers</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s-4,16px);border:1px solid var(--ink,#0e4a5c);border-radius:0;background:var(--paper,#fff);color:var(--ink,#0e4a5c);font:600 1rem/1.5 var(--sans,'Barlow Semi Condensed','Arial Narrow',sans-serif);cursor:pointer;transition:background-color 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:hover{background:var(--ink-tint,#e3edf0)}.ds-btn:focus-visible{outline:2px solid var(--ink,#0e4a5c);outline-offset:2px}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The one committing action in a panel.",
+      "html": "<button class=\"ds-btn-ink\">Make a link</button>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--ink,#0e4a5c);border-radius:0;background:var(--ink,#0e4a5c);color:var(--paper,#fff);font:600 1rem/1.5 var(--sans,'Barlow Semi Condensed','Arial Narrow',sans-serif);cursor:pointer;transition:background-color 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-ink:hover{background:#16627a}.ds-btn-ink:focus-visible{outline:2px solid var(--ink,#0e4a5c);outline-offset:2px}"
+    },
+    {
+      "name": "Headers Field",
+      "kind": "input",
+      "refersTo": "input-headers",
+      "description": "Typed headers over ledger lines.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Response headers</span><textarea class=\"ds-headers\" rows=\"4\">cache-control: public, max-age=60\netag: \"5f1c\"</textarea></label>",
+      "css": ".ds-field{display:grid;gap:4px}.ds-label{color:var(--ink,#0e4a5c);font:600 0.9375rem var(--sans,'Barlow Semi Condensed',sans-serif)}.ds-headers{width:100%;min-height:120px;padding:8px 12px;border:1px solid var(--ink,#0e4a5c);border-radius:0;color:var(--type,#1b1b1b);font:0.9375rem/1.55 var(--mono,'Courier Prime','Courier New',monospace);background:#fff repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.55em - 1px),var(--rule-3,#e1e9eb) calc(1.55em - 1px),var(--rule-3,#e1e9eb) 1.55em);background-position:0 8px;background-attachment:local;resize:vertical}.ds-headers:focus-visible{outline:2px solid var(--ink,#0e4a5c);outline-offset:2px}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Ink bar with the wordmark and bar buttons.",
+      "html": "<nav class=\"ds-bar\"><span class=\"ds-mark\">Freshness</span><span class=\"ds-acts\"><button class=\"ds-bar-btn\">Examples</button><button class=\"ds-bar-btn\">Share</button></span></nav>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:24px;min-height:60px;padding:0 24px;background:var(--ink,#0e4a5c);color:#fff;font-family:var(--sans,'Barlow Semi Condensed',sans-serif)}.ds-mark{font-weight:700;font-size:1.5rem;letter-spacing:-0.01em}.ds-acts{display:flex;gap:8px;margin-left:auto}.ds-bar-btn{min-height:40px;padding:0 16px;border:1px solid #6f98a4;border-radius:0;background:transparent;color:#fff;font:600 1rem var(--sans,'Barlow Semi Condensed',sans-serif);cursor:pointer}.ds-bar-btn:hover{background:#155c70}.ds-bar-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Severity Tags",
+      "kind": "chip",
+      "refersTo": "severity-broken",
+      "description": "Tape for broken custody, ink for waste, outlined faded ink for notes.",
+      "html": "<span class=\"ds-sev ds-sev-broken\">Leak</span> <span class=\"ds-sev ds-sev-waste\">Waste</span> <span class=\"ds-sev ds-sev-note\">Note</span>",
+      "css": ".ds-sev{display:inline-block;padding:1px 8px;border:1px solid var(--ink,#0e4a5c);font:700 0.8125rem var(--sans,'Barlow Semi Condensed',sans-serif);white-space:nowrap}.ds-sev-broken{background:var(--tape,#d42a22);border-color:var(--tape,#d42a22);color:#fff}.ds-sev-waste{background:var(--ink,#0e4a5c);color:#fff}.ds-sev-note{color:var(--ink-2,#3f6875);border-color:var(--rule-2,#c3d3d8)}"
+    },
+    {
+      "name": "Ruled Box",
+      "kind": "card",
+      "refersTo": "box",
+      "description": "Every section: 1px ink rule, shaded title strip bleeding to the edges.",
+      "html": "<section class=\"ds-box\"><h2 class=\"ds-box-title\">Findings <span class=\"ds-count\">3</span></h2><p>Body of the section.</p></section>",
+      "css": ".ds-box{border:1px solid var(--rule,#0e4a5c);background:#fff;padding:16px 24px 24px;font-family:var(--sans,'Barlow Semi Condensed',sans-serif);color:var(--type,#1b1b1b)}.ds-box-title{display:flex;gap:8px;align-items:baseline;margin:-16px -24px 16px;padding:8px 24px;border-bottom:1px solid var(--rule,#0e4a5c);background:var(--paper-2,#f1f5f6);color:var(--ink,#0e4a5c);font-size:1.0625rem;font-weight:700}.ds-count{color:var(--ink-2,#3f6875);font-weight:500}.ds-box p{margin:0}"
+    },
+    {
+      "name": "Custody Log Entry",
+      "kind": "custom",
+      "refersTo": "copy-browser",
+      "description": "Signature: one docket entry with holder tints, a weighted handoff arrow and tamper tape when broken.",
+      "html": "<table class=\"ds-log\"><tr><td class=\"ds-n\">#3</td><td class=\"ds-got\">v1, A’s copy<span class=\"ds-tape\">A’s page to B</span></td><td class=\"ds-h ds-b\">Fetched</td><td class=\"ds-leg\"><svg width=\"44\" height=\"14\" viewBox=\"0 0 44 14\"><line x1=\"42\" y1=\"7\" x2=\"8\" y2=\"7\" stroke=\"#0e4a5c\" stroke-width=\"3.6\"/><path d=\"M9 2 L3 7 L9 12\" stroke=\"#0e4a5c\" stroke-width=\"2.5\" fill=\"none\"/></svg></td><td class=\"ds-h ds-c\">Fresh copy</td><td class=\"ds-h ds-o\">Not asked</td></tr></table>",
+      "css": ".ds-log{border-collapse:collapse;font:0.875rem var(--sans,'Barlow Semi Condensed',sans-serif)}.ds-log td{padding:8px 6px;box-shadow:inset 0 3px 0 var(--tape,#d42a22),inset 0 -3px 0 var(--tape,#d42a22)}.ds-n{font:700 0.875rem var(--mono,'Courier Prime',monospace);background:var(--tape-tint,#fde4e2);color:var(--tape-ink,#b01e17)}.ds-got{font:700 0.875rem var(--mono,'Courier Prime',monospace);color:var(--tape-ink,#b01e17)}.ds-tape{display:block;width:max-content;margin-top:2px;padding:2px 8px;background:var(--tape,#d42a22) repeating-linear-gradient(-45deg,transparent 0 8px,rgb(255 255 255/0.12) 8px 16px);color:#fff;font:700 0.8125rem/1.35 var(--sans,'Barlow Semi Condensed',sans-serif)}.ds-h{font:0.8125rem var(--mono,'Courier Prime',monospace);color:var(--type,#1b1b1b);white-space:nowrap}.ds-b{background:var(--copy-browser,#ffd7e0)}.ds-c{background:var(--copy-cdn,#fff2a3)}.ds-o{background:#fff;color:var(--ink-3,#6b8a93);border-left:1px solid var(--rule-2,#c3d3d8)}.ds-leg{width:46px;text-align:center}"
+    },
+    {
+      "name": "Segmented Switch",
+      "kind": "custom",
+      "refersTo": "segment-on",
+      "description": "Your headers versus suggested headers in the log head.",
+      "html": "<div class=\"ds-seg\"><button class=\"is-on\">Your headers</button><button>Suggested headers</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid var(--ink,#0e4a5c)}.ds-seg button{min-height:34px;padding:0 12px;border:0;background:#fff;color:var(--ink,#0e4a5c);font:600 1rem var(--sans,'Barlow Semi Condensed',sans-serif);cursor:pointer}.ds-seg button+button{border-left:1px solid var(--ink,#0e4a5c)}.ds-seg button.is-on{background:var(--ink,#0e4a5c);color:#fff}.ds-seg button:focus-visible{outline:2px solid var(--ink,#0e4a5c);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Chain-of-Custody Form",
+    "overview": "Freshness is printed, not painted. The page is a carbonless multi-part custody form: white stock, every rule, label, box and button printed in one deep teal form ink, and every value the system or the user writes onto it typed in black typewriter monospace. A cached response is a copy handed from holder to holder, so the three holders wear the three carbon copy tints: the browser the pink copy, the CDN the canary copy, the origin the white top copy. When custody breaks (a visitor gets someone else's page, an old version after a deploy, an error page) a strip of red, diagonally hatched tamper tape is laid across the entry. Red does nothing else.\n\nThe density is that of a working form: ruled boxes with small printed captions, hairline dividers at one device pixel, square corners, no shadows, no gradients except the hatching on tape and the ruled lines of the headers field. Everything sits in boxes with a tinted title strip, the way a form section is headed. Before any headers are read the form is printed blank: the verdict says so, the readings and the custody log show their ruled rows with nothing typed in them.\n\nThe signature is the custody log, a numbered docket of visits read right to left as the copy travels from server to visitor, with handoff arrows whose stroke weight follows the bytes moved. Findings carry their own docket numbers (F1, F2) and cite the entries they come from.",
+    "keyCharacteristics": [
+      "One form ink (teal) for everything printed; black for everything typed.",
+      "Three carbon tints that identify the holder, never decoration.",
+      "Tamper-tape red reserved for broken custody.",
+      "Square corners and 1px rules throughout; flat stock with no elevation.",
+      "Barlow Semi Condensed for print, Courier Prime for typing.",
+      "A blank form until there is something to type onto it."
+    ],
+    "rules": [
+      {
+        "name": "The Tamper Tape Rule",
+        "body": "Red marks broken custody and failures that stop the user, nothing else. Deploy and outage event bands, a server that is \"Down\", headings and buttons stay in ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Everything printed on the form is the teal ink or a fade of it. If it is not ink, it is typed (black), a carbon tint, or tape.",
+        "section": "colors"
+      },
+      {
+        "name": "The Carbon Copy Rule",
+        "body": "Pink is the browser, canary is the CDN, white is the origin, everywhere they appear. Canary has exactly one other job: the highlighter, on a finding lit from the log and on text selection.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed and Typed Rule",
+        "body": "Barlow Semi Condensed for what the form prints (titles, labels, captions, buttons, tape text); Courier Prime in black for what is typed onto it (headers, values, times, versions, docket numbers, figures). Never swap them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels are printed in sentence case at their natural tracking. No uppercase tracked captions, no eyebrows over titles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Paper does not float. No drop or ambient shadows; a box is a 1px rule.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do print every rule, label, title and button in the form ink (#0e4a5c) and its fades; type every value in Courier Prime black (#1b1b1b).",
+      "Do give each holder its carbon tint wherever it appears: pink for the browser, canary for the CDN, white for the origin.",
+      "Do lay tamper tape (3px edges, a hatched tag, tape-ink text) across every entry where custody broke, and pair it with words naming the break.",
+      "Do draw boxes with 1px rules and square corners, headed by a shaded title strip.",
+      "Do print the form blank, with its ruled rows empty, before any headers are read.",
+      "Do pair every outcome color or icon with a word, and quote the header text behind every finding.",
+      "Do keep tables real tables underneath; the mobile slip is a layout of the same rows."
+    ],
+    "donts": [
+      "Don't use red for anything but broken custody or a failure that stops the user: not for event bands, a server that is down, emphasis or decoration.",
+      "Don't add drop or ambient shadows or rounded corners; the only shadows are inset printed bands (tape edges, the active tab).",
+      "Don't set typed values in Barlow or printed labels in Courier Prime.",
+      "Don't use the carbon tints as general accents; canary's only other job is the highlighter.",
+      "Don't add uppercase tracked captions or eyebrow labels over titles.",
+      "Don't use gradients except the tape hatching and the ledger lines of the headers field."
+    ]
+  }
+}
