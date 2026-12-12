@@ -173,7 +173,7 @@ export function App() {
               <FileText size={14} aria-hidden="true" /> Example with a made-up host: {example.story}
             </p>
           )}
-          <Readings browser={report.current.browser} cdn={report.current.cdn} />
+          <Readings browser={report.current.browser} cdn={report.current.cdn} blank={blank} />
           <section className="box tabs" ref={tabsRef} aria-label="Share and explain">
             <div className="tablist" role="tablist">
               <button type="button" role="tab" aria-selected={tab === 'share'} className={tab === 'share' ? 'is-on' : ''} onClick={() => setTab('share')}>

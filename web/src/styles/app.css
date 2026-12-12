@@ -197,7 +197,7 @@ pre {
 
 .work {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 15fr);
   gap: var(--s-5);
   max-width: 1440px;
   margin: 0 auto;
@@ -283,8 +283,8 @@ pre {
   resize: vertical;
   line-height: 1.55;
   min-height: 220px;
-  white-space: pre;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.55em - 1px), var(--rule-3) calc(1.55em - 1px), var(--rule-3) 1.55em);
   background-position: 0 var(--s-2);
   background-attachment: local;
@@ -403,6 +403,14 @@ pre {
   color: var(--ink);
   font-weight: 600;
   font-size: 0.875rem;
+}
+
+.copy-rows.is-blank .copy-row {
+  display: contents;
+}
+
+.copy-rows.is-blank dd {
+  min-height: 2.25rem;
 }
 
 .copy-rows dd {
@@ -1113,6 +1121,13 @@ pre {
 
 .footer p {
   max-width: 90ch;
+}
+
+/* Between the one-column layout and wide screens the log needs the room more than the headers do. */
+@media (max-width: 1359px) {
+  .work {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
 }
 
 @media (max-width: 1240px) {

@@ -22,6 +22,25 @@ function freshText(r: Reading): string {
 }
 
 /** How one holder reads the response: the carbon copy it keeps. */
+function BlankCopy({ layer }: { layer: Reading['layer'] }) {
+  const l = LAYER[layer]
+  return (
+    <div className={`copy ${l.tint}`}>
+      <h3 className="copy-head">
+        {l.name} <span className="copy-note">{l.note}</span>
+      </h3>
+      <dl className="copy-rows is-blank">
+        {['Keeps a copy', 'Fresh for', 'After that', 'Checks with', 'Reuses it for'].map((t) => (
+          <div key={t} className="copy-row">
+            <dt>{t}</dt>
+            <dd />
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 function Copy({ r }: { r: Reading }) {
   const l = LAYER[r.layer]
   const validators = [r.etag && 'ETag', r.lastModified && 'Last-Modified'].filter(Boolean).join(' and ')
@@ -64,15 +83,15 @@ function Copy({ r }: { r: Reading }) {
   )
 }
 
-export function Readings({ browser, cdn }: { browser: Reading; cdn: Reading }) {
+export function Readings({ browser, cdn, blank }: { browser: Reading; cdn: Reading; blank?: boolean }) {
   return (
     <section className="box readings" aria-labelledby="readings-h">
       <h2 id="readings-h" className="box-title">
         How each cache reads it
       </h2>
       <div className="copies">
-        <Copy r={browser} />
-        <Copy r={cdn} />
+        {blank ? <BlankCopy layer="browser" /> : <Copy r={browser} />}
+        {blank ? <BlankCopy layer="cdn" /> : <Copy r={cdn} />}
       </div>
     </section>
   )
